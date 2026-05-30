@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniversario ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #00ff9d;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+/* Pantallas */
+.screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.active {
+    display: flex;
+}
+
+/* Botones */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ff4da6;
+    color: white;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Carta */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 700px;
+    color: white;
+    backdrop-filter: blur(10px);
+    line-height: 1.6;
+}
+
+/* Título final */
+.final-title {
+    font-size: 40px;
+    color: #ff4da6;
+    text-shadow: 0 0 20px #ff4da6;
+}
+
+/* Corazones */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10%); opacity: 1;}
+    100% {transform: translateY(110vh); opacity: 0;}
+}
+
+/* Fondo final */
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- PANTALLA 1 -->
+<div class="screen active" id="s1">
+    <h1>🎁 SORPRESAAAA 🎁</h1>
+    <button onclick="start()">INICIAR</button>
+</div>
+
+<!-- PANTALLA 2 -->
+<div class="screen" id="s2">
+<pre id="terminal"></pre>
+<button onclick="next3()">FELICIDADES</button>
+</div>
+
+<!-- PANTALLA 3 -->
+<div class="screen" id="s3">
+    <h1 class="final-title">FELIZ ANIVERSARIO ❤️</h1>
+    <button onclick="next4()">Continuar</button>
+</div>
+
+<!-- PANTALLA 4 -->
+<div class="screen" id="s4">
+    <div class="card" id="letter"></div>
+    <button onclick="next5()">TE AMO ❤️</button>
+</div>
+
+<!-- PANTALLA 5 -->
+<div class="screen" id="s5">
+    <h1 class="final-title">FELIZ ANIVERSARIO MI PRINCESA ❤️</h1>
+</div>
+
+<script>
+
+// Navegación
+function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Pantalla 1 → 2
+function start(){
+    show('s2');
+    typeTerminal();
+}
+
+// Terminal animado
+let lines = [
+"[SISTEMA DE ANIVERSARIO v1.4]",
+"Cargando recuerdos...",
+"✓",
+"Analizando sonrisas...",
+"██████████ 100%",
+"Resultado:",
+"Sonrisa más hermosa encontrada ❤️",
+"Buscando a la mujer más hermosa del mundo.",
+".",
+"..",
+"...",
+"ENCONTRADA",
+"Nombre: Sofía Ximena",
+"Cargo: Novia de Anthony ❤️",
+"Verificando compatibilidad...",
+"10%",
+"25%",
+"48%",
+"73%",
+"99%",
+"100%",
+"RESULTADO FINAL:",
+"PAREJA PERFECTA ❤️"
+];
+
+let i = 0;
+function typeTerminal(){
+    let term = document.getElementById("terminal");
+    term.innerHTML = "";
+    let interval = setInterval(()=>{
+        if(i < lines.length){
+            term.innerHTML += lines[i] + "\n";
+            i++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 300);
+}
+
+// Pantallas siguientes
+function next3(){ show('s3'); }
+function next4(){ show('s4'); typeLetter(); }
+function next5(){ show('s5'); startFireworks(); hearts(); }
+
+// Carta
+let letterText = `Mi princesa, mi muñeca, mi amor:
+
+Hoy celebramos un año y cuatro meses juntos, y aunque el tiempo ha seguido avanzando, sigo sintiendo la misma emoción de tenerte en mi vida.
+
+Gracias por cada sonrisa, cada abrazo, cada aventura, cada conversación y cada recuerdo que hemos construido juntos. Gracias por acompañarme en los días fáciles y también en los que no lo son tanto.
+
+A veces miro nuestras fotos y me doy cuenta de algo muy simple: mis recuerdos favoritos siempre tienen algo en común, y ese algo eres tú.
+
+Me encanta la forma en que haces especiales los momentos más sencillos. Me encanta tu sonrisa, tu manera de ser, tu corazón y todas esas pequeñas cosas que te hacen ser tú.
+
+Si pudiera volver atrás y vivir todo de nuevo, volvería a elegirte una y otra vez sin cambiar absolutamente nada.
+
+Hoy no solo celebro nuestro aniversario. Celebro haberte conocido. Celebro tu existencia. Celebro cada momento que hemos compartido y todos los que todavía nos esperan.
+
+Gracias por ser mi princesa, mi compañera, mi mejor aventura y el amor de mi vida.
+
+Feliz aniversario, mi amor.
+
+Con todo mi corazón,
+Anthony ❤️`;
+
+function typeLetter(){
+    let i = 0;
+    let el = document.getElementById("letter");
+    el.innerHTML = "";
+    let interval = setInterval(()=>{
+        el.innerHTML += letterText[i];
+        i++;
+        if(i >= letterText.length) clearInterval(interval);
+    }, 20);
+}
+
+// Corazones
+function hearts(){
+    setInterval(()=>{
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    },300);
+}
+
+// Fuegos artificiales
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function startFireworks(){
+    setInterval(()=>{
+        for(let i=0;i<20;i++){
+            particles.push({
+                x: canvas.width/2,
+                y: canvas.height/2,
+                vx: Math.random()*6-3,
+                vy: Math.random()*6-3,
+                alpha: 1
+            });
+        }
+    },800);
+
+    function draw(){
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        particles.forEach((p,i)=>{
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= 0.01;
+
+            ctx.fillStyle = "rgba(255,100,200,"+p.alpha+")";
+            ctx.fillRect(p.x,p.y,3,3);
+
+            if(p.alpha <= 0) particles.splice(i,1);
+        });
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+}
+
+</script>
+
+</body>
+</html>
